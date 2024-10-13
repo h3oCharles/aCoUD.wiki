@@ -1,6 +1,6 @@
 # Circles
 
-Not to be confused with the circle visual gear, this library adds a circle that can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch.
+Not to be confused with the [circle visual gear](https://www.hedgewars.org/kb/VisualGearTypes#vgtCircle), this library adds a circle that can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch.
 
 To use anything from this library, you need to add the following to the script:
 ```lua
@@ -13,7 +13,7 @@ In the later functions, `gear` as the name of a variable is used confusingly. it
 
 Creates a tuplet of a gear `gtGenericFaller` and visual gear `vgtCircle` at x `x` and y `y` of radius `Radius`, and of thickness `LineThickness`, of color `Color`.
 
-The generic faller is invisible, unaffected by gravity, and lasts long enough for you not to worry about it (2.147 billion milliseconds). Because it's a gear (and not a visual gear), functions that target gears can be used, but it'll look like you're targeting a visual gear.
+The [generic faller](https://www.hedgewars.org/kb/GearTypes#gtGenericFaller) is invisible, unaffected by gravity, and lasts long enough for you not to worry about it (2.147 billion milliseconds). Because it's a gear (and not a visual gear), functions that target gears can be used, but it'll look like you're targeting a visual gear.
 
 `x`, `y`, `Radius`, `LineThickness` should be integers.
 
@@ -30,7 +30,7 @@ To refer to each piece individually, use `<circle name>.gear` and `<circle name>
 
 ## DeleteCircle(gear)
 
-Similar to `DeleteGear(gear)`, this deletes the specified circle.
+Similar to `[DeleteGear(gear)](https://www.hedgewars.org/kb/LuaGears#DeleteGear(gearUid))`, this deletes the specified circle.
 
 For example, to delete the circle `ExampleCircle`:
 ```lua
@@ -39,7 +39,7 @@ DeleteCircle(ExampleCircle)
 
 ## GetCirclePosition(gear)
 
-Similar to `GetGearPosition(gear)`, this returns the coordinates of a specified circle.
+Similar to `[GetGearPosition(gear)](https://www.hedgewars.org/kb/LuaGears#GetGearPosition(gearUid))`, this returns the coordinates of a specified circle.
 
 For example, to get the coordinates of a circle `ExampleCircle`:
 ```lua
@@ -47,7 +47,7 @@ x,y = GetCirclePosition(ExampleCircle)
 ```
 ## GetCircleX(gear)
 
-Similar to GetX(gear), this returns the X coordinate of a specified circle.
+Similar to `[GetX(gear)](https://www.hedgewars.org/kb/LuaGears#GetX(gearUid))`, this returns the X coordinate of a specified circle.
 
 For example, to get the X coordinate of a circle `ExampleCircle`:
 ```lua
@@ -56,7 +56,7 @@ x = GetCircleX(ExampleCircle)
 
 ## GetCircleY(gear)
 
-Similar to GetY(gear), this returns the Y coordinate of a specified circle.
+Similar to `[GetY(gear)](https://www.hedgewars.org/kb/LuaGears#GetY(gearUid))`, this returns the Y coordinate of a specified circle.
 
 For example, to get the Y coordinate of a circle `ExampleCircle`:
 ```lua
@@ -65,7 +65,7 @@ y = GetCircleY(ExampleCircle)
 
 ## SetCirclePosition(gear, x, y)
 
-Similar to SetGearPosition(gear, x, y), this sets the position of a circle `gear` to coordinates `x` and `y`
+Similar to [SetGearPosition(gear, x, y)](https://www.hedgewars.org/kb/LuaGears#SetGearPosition(gearUid,_x,_y)), this sets the position of a circle `gear` to coordinates `x` and `y`
 
 For example, to move circle `ExampleCircle` to coordinates `1337,420`:
 ```lua
