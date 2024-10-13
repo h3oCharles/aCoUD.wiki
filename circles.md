@@ -15,9 +15,9 @@ the generic faller is invisible, unaffected by gravity, and lasts long enough fo
 returns the tuplet as a single variable.
 
 for example, to spawn a circle at the top middle of the map of radius 100, thickness 3, and opaque red color:
-``
+```
 ExampleCircle = AddCircle(LAND_WIDTH/2,0,100,3,0xFF0000FF)
-``
+```
 
 to refer to them individually, use `<circle name>.gear` and `<circle name>.visual` to target each piece
 
