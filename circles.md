@@ -26,15 +26,15 @@ to refer to them individually, use `<circle name>.gear` and `<circle name>.visua
 Deletes the specified circle.
 
 for example, to delete the circle `ExampleCircle`:
-`
+```
 DeleteCircle(ExampleCircle)
-`
+```
 
 ## GetCirclePosition(gear)
 
 similar to GetGearPosition(gear), gets the coordinates of a specified circle
 
 for example, to get the coordinates of circle `ExampleCircle`:
-`
+```
 x,y = GetCirclePosition(ExampleCircle)
-`
+```
