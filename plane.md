@@ -1,5 +1,7 @@
 # Plane
 
+This library will be used for missions that feature the RC Plane. Its main feature is the display of fuel (in percentage) and amount of rockets remaining.
+
 To use anything from this library, you need to add the following to the script:
 ```lua
 HedgewarsScriptLoad("/Scripts/plane.lua")
@@ -13,8 +15,6 @@ HedgewarsScriptLoad("/Scripts/Tracker.lua")
 ## planeInterface(gear)
 
 Shouldn't be run inside a script. Displays the fuel and ammo that the RC Plane contains as a caption.
-
-Will be used for missions that feature the RC Plane.
 
 ## Note
 
