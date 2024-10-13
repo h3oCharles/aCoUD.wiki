@@ -1,6 +1,6 @@
 # Circles
 
-Not to be confused with the circle visual gear, this circle can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch.
+Not to be confused with the circle visual gear, this library adds a circle that can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch.
 
 To use anything from this library, you need to add the following to the script:
 ```lua
