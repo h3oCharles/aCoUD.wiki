@@ -1,0 +1,37 @@
+# Give Turn
+
+this library adds a function that forcibly gives a turn to a specified team. Usually used at the end of cutscenes.
+
+To use anything from this library, you need to add the following to the script:
+```lua
+HedgewarsScriptLoad("/Scripts/giveturn.lua")
+```
+Hedgewars' `Tracker` library needs to be loaded too.
+```lua
+HedgewarsScriptLoad("/Scripts/Tracker.lua")
+```
+as is recommended by the `Tracker` library, the function `trackTeams()` needs to be added in `onGameStart()`
+```lua
+function onGameStart()
+     trackTeams()
+end
+```
+the function `CheckGivenTurn()` needs to be added in onNewTurn()
+```lua
+function onNewTurn()
+     CheckGivenTurn()
+end
+```
+all hedgehogs need to be tracked from the beginning
+```lua
+function onGearAdd(gear) if GetGearType(gear) == gtHedgehog then trackGear(gear) end end
+function onGearDelete(gear) if GetGearType(gear) == gtHedgehog then trackDeletion(gear) end end
+```
+
+## GiveTurn(team)
+
+Ends the current turn and gives it to team `team`. Needs to be a real team name, see [AddTeam](https://www.hedgewars.org/kb/LuaGameplay#AddTeam(teamname,_color,_grave,_fort,_voicepack,_flag)).
+
+## Note
+
+every other function in this library isn't supposed to be used anywhere else
