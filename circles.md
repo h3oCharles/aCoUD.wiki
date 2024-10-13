@@ -2,6 +2,11 @@
 
 not to be confused with the circle visual gear, this circle can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch
 
+to use anything from this library, you need to add this to the script:
+```lua
+HedgewarsScriptLoad("/Scripts/circles.lua")
+```
+
 in the later functions, `gear` as the name of a variable is used confusingly. it refers to the circle tuplet.
 
 ## AddCircle(x, y, Radius, LineThickness, Color)
@@ -17,7 +22,7 @@ the generic faller is invisible, unaffected by gravity, and lasts long enough fo
 returns the tuplet as a single variable.
 
 for example, to spawn a circle at the top middle of the map of radius 100, thickness 3, opaque red color, and to be able to manipulate it later:
-```
+```lua
 ExampleCircle = AddCircle(LAND_WIDTH/2,0,100,3,0xFF0000FF)
 ```
 
@@ -28,7 +33,7 @@ to refer to each piece individually, use `<circle name>.gear` and `<circle name>
 Deletes the specified circle.
 
 for example, to delete the circle `ExampleCircle`:
-```
+```lua
 DeleteCircle(ExampleCircle)
 ```
 
@@ -37,7 +42,7 @@ DeleteCircle(ExampleCircle)
 similar to GetGearPosition(gear), returns the coordinates of a specified circle.
 
 for example, to get the coordinates of a circle `ExampleCircle`:
-```
+```lua
 x,y = GetCirclePosition(ExampleCircle)
 ```
 ## GetCircleX(gear)
@@ -45,7 +50,7 @@ x,y = GetCirclePosition(ExampleCircle)
 similar to GetX(gear), returns the X coordinate of a specified circle.
 
 for example, to get the X coordinate of a circle `ExampleCircle`:
-```
+```lua
 x = GetCircleX(ExampleCircle)
 ```
 
@@ -54,7 +59,7 @@ x = GetCircleX(ExampleCircle)
 similar to GetY(gear), returns the Y coordinate of a specified circle.
 
 for example, to get the Y coordinate of a circle `ExampleCircle`:
-```
+```lua
 y = GetCircleY(ExampleCircle)
 ```
 
@@ -63,12 +68,12 @@ y = GetCircleY(ExampleCircle)
 similar to SetGearPosition(gear, x, y), this sets the position of circle `gear` to coordinates `x,y`
 
 for example, to move circle `ExampleCircle` to coordinates `1337,420`:
-```
+```lua
 SetCirclePosition(ExampleCircle,1337,420)
 ```
 
 or, to move circle `ExampleCircle` to `y` 512 without changing the `x` coordinate:
-```
+```lua
 SetCirclePosition(ExampleCircle,GetCircleX(ExampleCircle),512)
 ```
 
@@ -77,14 +82,14 @@ SetCirclePosition(ExampleCircle,GetCircleX(ExampleCircle),512)
 Returns the RGBA color of the circle.
 
 for example, to get the color of a circle `ExampleCircle`:
-```
+```lua
 Color = GetCircleColor(ExampleCircle)
 ```
 
 Strangely, it returns the color in decimal format and not in hex. it's probably calculatable back to hex, but I'm too inexperienced in math to commit to that.
 
 here's a sketch script I made to check a color value in dec:
-```
+```lua
 HedgewarsScriptLoad("/Scripts/generic.lua")
 HedgewarsScriptLoad("/Scripts/circles.lua")
 
