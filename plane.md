@@ -18,7 +18,7 @@ Shouldn't be run inside a script. Displays the fuel and ammo that the RC Plane c
 
 ## Note
 
-if this script is loaded, the RC Plane and the Air Bomb's powers are buffed. the RC Plane's `Boom` is 75 (similar to dynamite), and Air Bomb's `Boom` is 50 (similar to a Bazooka/Grenade). I should probably comment that out.
+~~if this script is loaded, the RC Plane and the Air Bomb's powers are buffed. the RC Plane's `Boom` is 75 (similar to dynamite), and Air Bomb's `Boom` is 50 (similar to a Bazooka/Grenade). I should probably comment that out.~~ It's commented out now
 
 WIP
 * crates that give ammo and fuel
