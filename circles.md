@@ -145,20 +145,51 @@ Don't use this, unless you know what you're doing. Returns all known values for 
 
 ## GetDistFromGearToGear(gear1, gear2)
 
+Returns the squared distance between two gears. This function isn't limited to using circles. If you want to use circles to check distances, use `<circle name>.gear`.
 
+thx mikade for this code, it was modified slightly because of ~~frustration~~ incompetence
 
 ## TestForGearInsideCircle(gear, circle)
 
+Returns `true` if gear `gear` is inside circle `circle`, otherwise returns `false`.
 
+For example, to spam the debug with `a`s when the `CurrentHedgehog` is inside circle `ExampleCircle`:
+```lua
+function onGameTick20()
+     if TestForGearInsideCircle(CurrentHedgehog,ExampleCircle) == true then
+          printDebug("a")
+     end
+end
+```
 
 ## TestForStateOfGearInsideCircle(gear, circle)
 
+When executed on a loop, calls functions `onGearInsideCircle(gear,circle)` and `onGearOutsideCircle(gear,circle)` when gear `gear` is inside or outside circle `circle` respectively.
 
+I think I should use return true/false for this instead oops
+
+```lua
+function onGameTick20()
+     TestForStateOfGearInsideCircle(CurrentHedgehog,ExampleCircle)
+end
+
+function onGearInsideCircle(gear,circle)
+     if gear == CurrentHedgehog and circle == ExampleCircle then
+           printDebug("yes")
+     end
+end
+
+function onGearOutsideCircle(gear,circle)
+     if gear == CurrentHedgehog and circle == ExampleCircle then
+           printDebug("no")
+     end
+end
+```
 
 ## onGearInsideCircle(gear, circle)
 
-
+This function is called when a gear `gear` is inside circle `circle`. See `TestForStateOfGearInsideCircle(gear, circle)` for more.
 
 ## onGearOutsideCircle(gear, circle)
 
-
+This function is called when a gear `gear` is outside circle `circle`. See `TestForStateOfGearInsideCircle(gear, circle)` for more.
