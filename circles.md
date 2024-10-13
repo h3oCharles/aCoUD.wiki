@@ -12,7 +12,7 @@ the generic faller is invisible, unaffected by gravity, and lasts long enough fo
 
 `x`, `y`, `Radius`, `LineThickness` should be integers.
 
-`Color` should be an integer in hex, alpha is supported.
+`Color` should be an integer in hex, alpha is supported. (RGBA)
 
 returns the tuplet as a single variable.
 
@@ -34,7 +34,7 @@ DeleteCircle(ExampleCircle)
 
 ## GetCirclePosition(gear)
 
-similar to GetGearPosition(gear), this gets the coordinates of a specified circle.
+similar to GetGearPosition(gear), returns the coordinates of a specified circle.
 
 for example, to get the coordinates of a circle `ExampleCircle`:
 ```
@@ -42,7 +42,7 @@ x,y = GetCirclePosition(ExampleCircle)
 ```
 ## GetCircleX(gear)
 
-similar to GetX(gear), this gets the X coordinate of a specified circle.
+similar to GetX(gear), returns the X coordinate of a specified circle.
 
 for example, to get the X coordinate of a circle `ExampleCircle`:
 ```
@@ -51,15 +51,51 @@ x = GetCircleX(ExampleCircle)
 
 ## GetCircleY(gear)
 
-similar to GetY(gear), this gets the Y coordinate of a specified circle.
+similar to GetY(gear), returns the Y coordinate of a specified circle.
 
 for example, to get the Y coordinate of a circle `ExampleCircle`:
 ```
-x = GetCircleY(ExampleCircle)
+y = GetCircleY(ExampleCircle)
 ```
 
 ## SetCirclePosition(gear, x, y)
+
+similar to SetGearPosition(gear, x, y), this sets the position of circle `gear` to coordinates `x,y`
+
+for example, to move circle `ExampleCircle` to coordinates `1337,420`:
+```
+SetCirclePosition(ExampleCircle,1337,420)
+```
+
+or, to move circle `ExampleCircle` to `y` 512 without changing the `x` coordinate:
+```
+SetCirclePosition(ExampleCircle,GetCircleX(ExampleCircle),512)
+```
+
 ## GetCircleColor(gear)
+
+Returns the RGBA color of the circle.
+
+for example, to get the color of a circle `ExampleCircle`:
+```
+Color = GetCircleColor(ExampleCircle)
+```
+
+Strangely, it returns the color in decimal format and not in hex. it's probably calculatable back to hex, but I'm too inexperienced in math to commit to that.
+
+here's a sketch script I made to check a color value in dec:
+```
+HedgewarsScriptLoad("/Scripts/generic.lua")
+HedgewarsScriptLoad("/Scripts/circles.lua")
+
+function onGameStart()
+	ExampleCircle = AddCircle(LAND_WIDTH/2,0,100,3,0xFF0000FF)
+	Color = GetCircleColor(ExampleCircle)
+	printDebug(Color)
+	if Color == 4278190335 then printDebug("It's working.") end
+end
+```
+ 
 ## SetCircleColor(gear, color)
 ## GetCircleRadius(gear)
 ## SetCircleRadius(gear, radius)
