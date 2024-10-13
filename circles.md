@@ -1,78 +1,78 @@
 # Circles
 
-not to be confused with the circle visual gear, this circle can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch
+Not to be confused with the circle visual gear, this circle can be manipulated and interacted with in many ways that would otherwise be cumbersome to code from scratch.
 
-to use anything from this library, you need to add this to the script:
+To use anything from this library, you need to add the following to the script:
 ```lua
 HedgewarsScriptLoad("/Scripts/circles.lua")
 ```
 
-in the later functions, `gear` as the name of a variable is used confusingly. it refers to the circle tuplet.
+In the later functions, `gear` as the name of a variable is used confusingly. it refers to the circle tuplet.
 
 ## AddCircle(x, y, Radius, LineThickness, Color)
 
 Creates a tuplet of a gear `gtGenericFaller` and visual gear `vgtCircle` at x `x` and y `y` of radius `Radius`, and of thickness `LineThickness`, of color `Color`.
 
-the generic faller is invisible, unaffected by gravity, and lasts long enough for you not to worry about it (2.147 billion milliseconds). Because it's a gear (and not a visual gear), functions that target gears can be used, but it'll look like you're targeting a visual gear.
+The generic faller is invisible, unaffected by gravity, and lasts long enough for you not to worry about it (2.147 billion milliseconds). Because it's a gear (and not a visual gear), functions that target gears can be used, but it'll look like you're targeting a visual gear.
 
 `x`, `y`, `Radius`, `LineThickness` should be integers.
 
 `Color` should be an integer in hex, alpha is supported. (RGBA)
 
-returns the tuplet as a single variable.
+Returns the tuplet as a single variable.
 
-for example, to spawn a circle at the top middle of the map of radius 100, thickness 3, opaque red color, and to be able to manipulate it later:
+For example, to spawn a circle at the top middle of the map of radius 100, thickness 3, opaque red color, and to be able to manipulate it later:
 ```lua
 ExampleCircle = AddCircle(LAND_WIDTH/2,0,100,3,0xFF0000FF)
 ```
 
-to refer to each piece individually, use `<circle name>.gear` and `<circle name>.visual` to target each piece, or use the functions below.
+To refer to each piece individually, use `<circle name>.gear` and `<circle name>.visual` to target each piece, or use the functions below.
 
 ## DeleteCircle(gear)
 
-Deletes the specified circle.
+Similar to `DeleteGear(gear)`, this deletes the specified circle.
 
-for example, to delete the circle `ExampleCircle`:
+For example, to delete the circle `ExampleCircle`:
 ```lua
 DeleteCircle(ExampleCircle)
 ```
 
 ## GetCirclePosition(gear)
 
-similar to GetGearPosition(gear), returns the coordinates of a specified circle.
+Similar to `GetGearPosition(gear)`, this returns the coordinates of a specified circle.
 
-for example, to get the coordinates of a circle `ExampleCircle`:
+For example, to get the coordinates of a circle `ExampleCircle`:
 ```lua
 x,y = GetCirclePosition(ExampleCircle)
 ```
 ## GetCircleX(gear)
 
-similar to GetX(gear), returns the X coordinate of a specified circle.
+Similar to GetX(gear), this returns the X coordinate of a specified circle.
 
-for example, to get the X coordinate of a circle `ExampleCircle`:
+For example, to get the X coordinate of a circle `ExampleCircle`:
 ```lua
 x = GetCircleX(ExampleCircle)
 ```
 
 ## GetCircleY(gear)
 
-similar to GetY(gear), returns the Y coordinate of a specified circle.
+Similar to GetY(gear), this returns the Y coordinate of a specified circle.
 
-for example, to get the Y coordinate of a circle `ExampleCircle`:
+For example, to get the Y coordinate of a circle `ExampleCircle`:
 ```lua
 y = GetCircleY(ExampleCircle)
 ```
 
 ## SetCirclePosition(gear, x, y)
 
-similar to SetGearPosition(gear, x, y), this sets the position of circle `gear` to coordinates `x,y`
+Similar to SetGearPosition(gear, x, y), this sets the position of a circle `gear` to coordinates `x` and `y`
 
-for example, to move circle `ExampleCircle` to coordinates `1337,420`:
+For example, to move circle `ExampleCircle` to coordinates `1337,420`:
 ```lua
 SetCirclePosition(ExampleCircle,1337,420)
 ```
 
-or, to move circle `ExampleCircle` to `y` 512 without changing the `x` coordinate:
+Or, to move circle `ExampleCircle` to `y` 512 without changing the `x` coordinate:
 ```lua
 SetCirclePosition(ExampleCircle,GetCircleX(ExampleCircle),512)
 ```
@@ -81,14 +81,14 @@ SetCirclePosition(ExampleCircle,GetCircleX(ExampleCircle),512)
 
 Returns the RGBA color of the circle.
 
-for example, to get the color of a circle `ExampleCircle`:
+For example, to get the color of a circle `ExampleCircle`:
 ```lua
 Color = GetCircleColor(ExampleCircle)
 ```
 
-Strangely, it returns the color in decimal format and not in hex. it's probably calculatable back to hex, but I'm too inexperienced in math to commit to that.
+Strangely, this returns the color in DEC format and not in HEX. it's probably calculatable back to HEX, but I'm too inexperienced in math to commit to that.
 
-here's a sketch script I made to check a color value in dec:
+Here's a sketch script I made to check a color value in dec:
 ```lua
 HedgewarsScriptLoad("/Scripts/generic.lua")
 HedgewarsScriptLoad("/Scripts/circles.lua")
@@ -102,19 +102,63 @@ end
 ```
  
 ## SetCircleColor(gear, color)
+
+Sets the RGBA color of the specified circle.
+
+For example, to change the color of the circle `ExampleCircle` to 50% transparent pure green:
+```lua
+SetCircleColor(ExampleCircle,0x0000FF80)
+```
+
 ## GetCircleRadius(gear)
+
+Returns the radius of a specified circle.
+
+For example, to get the radius of circle `ExampleCircle`:
+```lua
+Radius = GetCircleRadius(ExampleCircle)
+```
+
+I have no idea why I need to use FrameTicks for this.
+
 ## SetCircleRadius(gear, radius)
+
+Sets the radius of a specified circle. Because each circle's radius is a variable, this will also affect the functions that get the radius of circles in real time. So in case you want a circle changing its radius in real time, I won't stop you.
+
+for example, to increase circle `ExampleCircle` radius by 100:
+```lua
+SetCircleRadius(ExampleCircle,GetCircleRadius(ExampleCircle)+100)
+```
+
 ## SetCircleThickness(gear, thickness)
+
+Sets the thickness of a specified circle. The thickness is capped internally by the engine and this function doesn't consider that.
+
+for example, to change the circle `ExampleCircle` thickness to 3:
+```lua
+SetCircleThickness(ExampleCircle,3)
+```
+
 ## GetCircleDebug(gear)
+
+Don't use this, unless you know what you're doing. Returns all known values for the gear and the visual gear of a specified circle.
+
 ## GetDistFromGearToGear(gear1, gear2)
+
+
+
 ## TestForGearInsideCircle(gear, circle)
+
+
+
 ## TestForStateOfGearInsideCircle(gear, circle)
 
+
+
 ## onGearInsideCircle(gear, circle)
+
+
+
 ## onGearOutsideCircle(gear, circle)
-
-
-
-
 
 
