@@ -166,6 +166,8 @@ end
 
 When executed on a loop, calls functions `onGearInsideCircle(gear,circle)` and `onGearOutsideCircle(gear,circle)` when gear `gear` is inside or outside circle `circle` respectively.
 
+Note that unlike `TestForGearInsideCircle`, the result gets called once every time this changes, not every instance of a loop.
+
 I think I should use return true/false for this instead oops
 
 ```lua
