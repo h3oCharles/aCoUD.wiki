@@ -28,9 +28,17 @@ function onGearAdd(gear) if GetGearType(gear) == gtHedgehog then trackGear(gear)
 function onGearDelete(gear) if GetGearType(gear) == gtHedgehog then trackDeletion(gear) end end
 ```
 
-## GiveTurn(team)
+## GiveTurn(team[. hog])
 
-Ends the current turn and gives it to team `team`. Needs to be a real team name, see [AddTeam](https://www.hedgewars.org/kb/LuaGameplay#AddTeam(teamname,_color,_grave,_fort,_voicepack,_flag)).
+Ends the current turn and gives it to team `team`, optionally to a hog `hog`. Needs to be a real team name, see [AddTeam](https://www.hedgewars.org/kb/LuaGameplay#AddTeam(teamname,_color,_grave,_fort,_voicepack,_flag)).
+
+```lua
+GiveTurn(HelperTeam)
+```
+
+```lua
+GiveTurn(HumanName,triggered)
+```
 
 ## Note
 
