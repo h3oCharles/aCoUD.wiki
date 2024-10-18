@@ -38,9 +38,9 @@ function onGivenTurn()
 end
 ```
 
-## GiveTurn(team[. hog])
+## GiveTurn(team[, hog])
 
-Ends the current turn and gives it to team `team`, optionally to a hog `hog`. Needs to be a real team name, see [AddTeam](https://www.hedgewars.org/kb/LuaGameplay#AddTeam(teamname,_color,_grave,_fort,_voicepack,_flag)).
+Ends the current turn and gives it to the first hedgehog of team `team`, or optionally to a hedgehog `hog`. Needs to be a real team name, see [AddTeam](https://www.hedgewars.org/kb/LuaGameplay#AddTeam(teamname,_color,_grave,_fort,_voicepack,_flag)).
 
 ```lua
 GiveTurn(HelperTeam)
