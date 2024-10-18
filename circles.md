@@ -39,7 +39,7 @@ DeleteCircle(ExampleCircle)
 
 ## GetCirclePosition(gear)
 
-Similar to `[GetGearPosition(gear)](https://www.hedgewars.org/kb/LuaGears#GetGearPosition(gearUid))`, this returns the coordinates of a specified circle.
+Similar to [GetGearPosition(gear)](https://www.hedgewars.org/kb/LuaGears#GetGearPosition(gearUid)), this returns the coordinates of a specified circle.
 
 For example, to get the coordinates of a circle `ExampleCircle`:
 ```lua
@@ -47,7 +47,7 @@ x,y = GetCirclePosition(ExampleCircle)
 ```
 ## GetCircleX(gear)
 
-Similar to `[GetX(gear)](https://www.hedgewars.org/kb/LuaGears#GetX(gearUid))`, this returns the X coordinate of a specified circle.
+Similar to [GetX(gear)](https://www.hedgewars.org/kb/LuaGears#GetX(gearUid)), this returns the X coordinate of a specified circle.
 
 For example, to get the X coordinate of a circle `ExampleCircle`:
 ```lua
@@ -56,7 +56,7 @@ x = GetCircleX(ExampleCircle)
 
 ## GetCircleY(gear)
 
-Similar to `[GetY(gear)](https://www.hedgewars.org/kb/LuaGears#GetY(gearUid))`, this returns the Y coordinate of a specified circle.
+Similar to [GetY(gear)](https://www.hedgewars.org/kb/LuaGears#GetY(gearUid)), this returns the Y coordinate of a specified circle.
 
 For example, to get the Y coordinate of a circle `ExampleCircle`:
 ```lua
