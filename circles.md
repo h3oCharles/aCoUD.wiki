@@ -30,7 +30,7 @@ To refer to each piece individually, use `<circle name>.gear` and `<circle name>
 
 ## DeleteCircle(gear)
 
-Similar to `[DeleteGear(gear)](https://www.hedgewars.org/kb/LuaGears#DeleteGear(gearUid))`, this deletes the specified circle.
+Similar to [DeleteGear(gear)](https://www.hedgewars.org/kb/LuaGears#DeleteGear(gearUid)), this deletes the specified circle.
 
 For example, to delete the circle `ExampleCircle`:
 ```lua
