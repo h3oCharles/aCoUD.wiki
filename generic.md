@@ -25,7 +25,7 @@ function onGearAdd(gear)
 end
 ```
 
-# CutsceneTriggered()
+## CutsceneTriggered()
 
 Shows a colored event text with a sound to indicate cutscene conditions being met. This is usually used as an audiovisual cue for an event.
 
