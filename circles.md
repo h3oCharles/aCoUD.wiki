@@ -4,7 +4,7 @@ Not to be confused with the [circle visual gear](https://www.hedgewars.org/kb/Vi
 
 To use anything from this library, you need to add the following to the script:
 ```lua
-HedgewarsScriptLoad("/Scripts/circles.lua")
+HedgewarsScriptLoad("/Missions/Campaign/A_Collection_of_Unimaginative_Dreams/Scripts/circles.lua")
 ```
 
 In the later functions, `gear` as the name of a variable is used confusingly. it refers to the circle tuplet.
