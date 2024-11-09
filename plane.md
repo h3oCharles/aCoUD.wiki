@@ -4,11 +4,11 @@ This library will be used for missions that feature the RC Plane. Its main featu
 
 To use anything from this library, you need to add the following to the script:
 ```lua
-HedgewarsScriptLoad("/Scripts/plane.lua")
+HedgewarsScriptLoad("/Missions/Campaign/A_Collection_of_Unimaginative_Dreams/Scripts/plane.lua")
 ```
 the libraries `generic` and Hedgewars' `Tracker` need to be loaded too.
 ```lua
-HedgewarsScriptLoad("/Scripts/generic.lua")
+HedgewarsScriptLoad("/Missions/Campaign/A_Collection_of_Unimaginative_Dreams/Scripts/generic.lua")
 HedgewarsScriptLoad("/Scripts/Tracker.lua")
 ```
 
