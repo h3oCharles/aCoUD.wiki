@@ -26,7 +26,6 @@ Concludes the game in result `result`, whether or not it'll be silent (`silence`
 if it's a victory and `special` is set to `true`, the human team will say it's a flawless victory.
 
 WIP
-* push progress
 * send statistics
 * give grin faces to everyone on the clan
 * make the enemy grin if losing?
