@@ -1,10 +1,18 @@
+# THIS SCRIPT NEEDS A REWRITE, BEWARE!
+
+seems like disabling "One Clan Mode" game flag is allowed in the middle of the game. this completely ruins the entire premise of this script, so it'll be overhauled and its use significantly changed.
+
+```lua
+DisableGameFlags(gfOneClanMode)
+```
+
 # Finish
 
 this script adds a single function to remotely end the game whenever its needed.
 
 To use anything from this library, you need to add the following to the script:
 ```lua
-HedgewarsScriptLoad("/Scripts/finish.lua")
+HedgewarsScriptLoad("/Missions/Campaign/A_Collection_of_Unimaginative_Dreams/Scripts/finish.lua")
 ```
 the game flag `gfOneClanMode` needs to be enabled as well.
 ```lua
