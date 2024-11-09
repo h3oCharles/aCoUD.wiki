@@ -4,7 +4,7 @@ this library adds a bunch of generic things that didn't fit anywhere else. This 
 
 To use anything from this library, you need to add the following to the script:
 ```lua
-HedgewarsScriptLoad("/Scripts/generic.lua")
+HedgewarsScriptLoad("/Missions/Campaign/A_Collection_of_Unimaginative_Dreams/Scripts/generic.lua")
 ```
 
 ## printDebug(message)
@@ -22,5 +22,17 @@ function onGearAdd(gear)
      if GetGearType(gear) == gtAirBomb then
           SetBoom(gear,50)
      end
+end
+```
+
+# CutsceneTriggered()
+
+Shows a colored event text with a sound to indicate cutscene conditions being met. This is usually used as an audiovisual cue for an event.
+
+```lua
+function doReinforcements()
+	CutsceneTriggered()
+	triggered = CurrentHedgehog
+	cutsceneAllies = true
 end
 ```
