@@ -4,7 +4,7 @@ this library adds a function that forcibly gives a turn to a specified team. Usu
 
 To use anything from this library, you need to add the following to the script:
 ```lua
-HedgewarsScriptLoad("/Scripts/giveturn.lua")
+HedgewarsScriptLoad("/Missions/Campaign/A_Collection_of_Unimaginative_Dreams/Scripts/giveturn.lua")
 ```
 Hedgewars' `Tracker` library needs to be loaded too.
 ```lua
