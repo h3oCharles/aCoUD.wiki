@@ -42,7 +42,7 @@ function onGameStart() CountHogs() end
 
 ## UpdateCounts()
 
-this function updates the two counts when a hog is gone. Note that the Resurrector isn't compatible with this (yet?). this should be called on `onGearDelete()`, but I might've encountered a bug, so here's the whole code snippet of how that should look like.
+this function updates the two counts when a hog is gone. Note that the Resurrector isn't compatible with this (yet?). this should be called on `onGearDelete()`, but I might've encountered a bug while writing this script, so here's the whole code snippet of how that should look like.
 
 ```lua
 function onGearDelete(gear)
